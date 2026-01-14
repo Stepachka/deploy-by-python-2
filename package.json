@@ -1,0 +1,26 @@
+{
+  "name": "practice-2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build.js",
+  "scripts": {
+    "build:css": "postcss src/css/style.css -o dist/style.css",
+    "build:html": "node build.js",
+    "validate": "html-validate src/template.html",
+    "build": "npm run validate && npm run build:html && npm run build:css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "autoprefixer": "^10.4.23",
+    "cssnano": "^7.1.2",
+    "fs-extra": "^11.3.3",
+    "html-minifier": "^4.0.0",
+    "html-validate": "^10.5.0",
+    "markdown-it": "^14.1.0",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1"
+  }
+}

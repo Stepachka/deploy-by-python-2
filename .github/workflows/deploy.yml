@@ -1,0 +1,40 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - main  # Или master, проверь название своей ветки
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Скачиваем код репозитория
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Устанавливаем Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # 3. Устанавливаем зависимости
+      - name: Install Dependencies
+        run: npm install
+
+      # 4. Валидация и Сборка (HTML + CSS + Markdown)
+      # Запускает скрипт "build" из package.json
+      - name: Build Site
+        run: npm run build
+
+      # 5. Деплой на GitHub Pages
+      # Берет файлы из папки dist и кидает в ветку gh-pages
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
